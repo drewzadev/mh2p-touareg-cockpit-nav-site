@@ -1,0 +1,387 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cockpit Nav: phone navigation for the VW Touareg cockpit</title>
+<meta name="description" content="An open-source mod that shows CarPlay and Android Auto navigation in the digital cockpit and head-up display of the third-generation VW Touareg.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg)}
+.dk{--bg:#000;--bg2:#0d0d0d;--bar:linear-gradient(#161616,#0b0b0b 70%,#000);--row:linear-gradient(#212121,#181818);--sq:#191919;--sqb:#474747;--tx:#e6e6e6;--mu:#9a9a9a;--ln:#2f2f2f;--ac:#5d56d8;--act:#a7a3f7;--ph:#111}
+.lt{--bg:#f4f4f6;--bg2:#e9e9ed;--bar:linear-gradient(#ffffff,#f3f3f5 70%,#ececef);--row:linear-gradient(#ffffff,#f6f6f8);--sq:#ffffff;--sqb:#b9b9c0;--tx:#161616;--mu:#55555c;--ln:#d6d6dc;--ac:#5d56d8;--act:#4b45c4;--ph:#e4e4e8}
+a{color:var(--act);text-decoration:none}a:hover{color:var(--tx)}
+@media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:520px){.stats{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</head>
+<body class="dk">
+<script>try{if(localStorage.getItem('theme')==='light')document.body.className='lt'}catch(e){}</script>
+<div style="background: var(--bg); color: var(--tx); font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh">
+
+<header style="border-bottom: 1px solid var(--ln); background: var(--bar)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="#top" style="color: var(--tx); font-size: 20px; font-weight: 300; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V12a4 4 0 0 1 4-4h8"/><path d="M15 4l4 4-4 4"/></svg>Cockpit Nav</a>
+<nav aria-label="Sections" style="flex: 1 1 480px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px">
+<a href="#features" style="color: var(--mu); padding: 10px 0">Features</a>
+<a href="#how" style="color: var(--mu); padding: 10px 0">How it works</a>
+<a href="#quirks" style="color: var(--mu); padding: 10px 0">Known issues</a>
+<a href="settings.html" style="color: var(--mu); padding: 10px 0">Settings</a>
+<a href="#updates" style="color: var(--mu); padding: 10px 0">Updates</a>
+<a href="#credits" style="color: var(--mu); padding: 10px 0">Credits</a>
+<a href="sponsor.html" style="color: var(--mu); padding: 10px 0">Sponsor</a>
+</nav>
+<button type="button" data-theme-toggle aria-label="Switch to light theme" style="width: 44px; height: 44px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+<a href="#install" style="padding: 11px 18px; background: var(--ac); color: #fff; font-weight: 500; font-size: 15px">Download 0.5.0</a>
+</div>
+</header>
+
+<section id="top" style="position: relative; background: #000; color: #fff">
+<img src="assets/img/hero-cockpit.webp" alt="The Touareg's cockpit with the phone's map in the middle, the next turn on the left dial and the song playing on the right dial" style="width: 100%; height: 640px; object-fit: cover; display: block; opacity: 0.7">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.22) 55%, rgba(0,0,0,0.08) 100%), linear-gradient(rgba(0,0,0,0) 35%, rgba(0,0,0,0.38) 100%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 0 24px 56px; text-shadow: 0 1px 12px rgba(0,0,0,0.6)">
+<div style="max-width: 1200px; margin: 0 auto">
+<p style="margin: 0 0 12px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: #e2e0ff">VW Touareg CR · MH2p · Android Auto and CarPlay</p>
+<h1 style="margin: 0 0 18px; font-size: clamp(40px, 6vw, 64px); line-height: 1.02; font-weight: 300; max-width: 860px">Show phone navigation in your Touareg</h1>
+<p style="margin: 0 0 26px; font-size: 19px; max-width: 640px; color: #fff">See arrows, lanes and streets in the dials and head-up display, with the phone's map in the cockpit. The open-source mod comes on one card and doesn't replace any of VW's software.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px"><a href="#install" style="padding: 14px 24px; background: #5d56d8; color: #fff; font-weight: 500">Get the card</a><a href="#how" style="padding: 13px 24px; border: 1px solid #d0d0d0; color: #fff; background: rgba(0,0,0,0.35)">How it works</a><div style="display: flex; align-items: center; gap: 10px; margin-left: 12px"><img src="assets/img/icon-carplay.webp" alt="Apple CarPlay" width="52" height="52" style="display: block"><img src="assets/img/icon-android-auto.webp" alt="Android Auto" width="52" height="52" style="display: block"><span style="font-size: 14px; line-height: 1.35; color: #fff">Works with CarPlay<br>and Android Auto</span></div></div>
+</div>
+</div>
+</section>
+
+<section id="car" style="max-width: 1200px; margin: 0 auto; padding: 80px 24px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0">
+<p style="margin: 0 0 10px; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--act)">Which Touareg?</p>
+<h2 style="margin: 0 0 14px; font-size: 40px; line-height: 1.1; font-weight: 300">Made for the third-generation Touareg</h2>
+<p style="margin: 0 0 24px; color: var(--mu); font-size: 17px">That's the CR Touareg, sold from 2018, with the MH2p head unit and the digital Innovision Cockpit. The older 7L and 7P Touaregs have a different head unit, so the mod won't work on them.</p>
+<div style="border-top: 1px solid var(--ln)">
+<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln)"><span style="flex: 0 0 110px; color: var(--mu); font-size: 14px">Generation</span><span>Touareg CR, the third generation</span></div>
+<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln)"><span style="flex: 0 0 110px; color: var(--mu); font-size: 14px">Head unit</span><span>MH2p with the Innovision Cockpit</span></div>
+<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln)"><span style="flex: 0 0 110px; color: var(--mu); font-size: 14px">Tested on</span><span>A right-hand-drive car on software P2876</span></div>
+<div style="display: flex; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--ln)"><span style="flex: 0 0 110px; color: var(--mu); font-size: 14px">Not for</span><span>7L and 7P Touaregs, or other VW models</span></div>
+</div>
+<p style="margin: 16px 0 0; color: var(--mu); font-size: 14px">The installer checks your unit before it touches anything and refuses software it doesn't know.</p>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; display: grid; grid-template-columns: 3fr 2fr; gap: 16px; align-items: end; padding: 48px 32px 40px">
+<figure style="margin: 0"><img src="assets/img/touareg-front.webp" alt="Front three-quarter view of a third-generation VW Touareg" style="width: 100%; height: auto; display: block"></figure>
+<figure style="margin: 0"><img src="assets/img/touareg-rear.webp" alt="Rear view of a third-generation VW Touareg" style="width: 100%; height: auto; display: block"></figure>
+</div>
+</div>
+</section>
+
+<section id="features" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0">
+<h2 style="margin: 0 0 10px; font-size: 40px; font-weight: 300">Where navigation appears</h2>
+<p style="margin: 0 0 36px; color: var(--mu); font-size: 18px; max-width: 700px">Google Maps, Apple Maps and Waze work over Android Auto or CarPlay. You can switch each part on or off from the head unit.</p>
+<p style="margin: -20px 0 36px; padding: 12px 16px; border-left: 3px solid var(--ac); background: var(--bg2); color: var(--tx); font-size: 15px; max-width: 700px"><b style="font-weight: 500">Note:</b> wireless CarPlay and Android Auto are not enabled by this mod. If your car already connects wirelessly (CarPlay, or Android Auto through a USB adapter), the mod works over that connection too.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+<article style="border: 1px solid var(--ln); background: var(--row)"><img src="assets/img/cockpit-dial.webp" alt="The left dial showing a roundabout exit, the street name, the lanes and the distance, with the distance ring around it" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 52%; display: block"><div style="padding: 20px"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 500">The dial</h3><p style="margin: 0; color: var(--mu); font-size: 15px">The dial shows the arrow, street, distance ring, lanes, side roads, roundabout exits and arrival time.</p></div></article>
+<article style="border: 1px solid var(--ln); background: var(--row)"><img src="assets/img/hud-arrow.webp" alt="Head-up display showing a left turn with the street, distance and lanes" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 20px"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 500">The head-up display</h3><p style="margin: 0; color: var(--mu); font-size: 15px">The phone's turn icon appears in the windscreen with the street, distance and lanes.</p></div></article>
+<article style="border: 1px solid var(--ln); background: var(--row)"><img src="assets/img/cockpit-map.webp" alt="The phone's map across the cockpit with the route, the next street, and the distance and arrival time to the destination" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 20px"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 500">The cockpit map</h3><p style="margin: 0; color: var(--mu); font-size: 15px">The phone's map works in all three cockpit layouts at 1080p and 30 fps, and pauses while hidden.</p></div></article>
+<article style="border: 1px solid var(--ln); background: var(--row)"><img src="assets/img/cockpit-music.webp" alt="Song title, artist, album and cover from the phone in the middle of the cockpit and on the right dial" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"><div style="padding: 20px"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 500">Music</h3><p style="margin: 0; color: var(--mu); font-size: 15px">Title, artist, album and cover from the phone in the media panel.</p></div></article>
+</div>
+</section>
+
+<section id="how" style="margin-top: 88px; background: var(--bg2); border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px">
+<h2 style="margin: 0 0 10px; font-size: 40px; font-weight: 300">How it works</h2>
+<p style="margin: 0 0 16px; color: var(--mu); font-size: 18px; max-width: 780px">The head unit already receives turn data from the phone, but its own software drops it. We read that data and write it where the car's built-in navigation stores its own directions, and from there VW's code sends it to the cockpit as if the car were navigating.</p>
+<p style="margin: 0 0 32px; color: var(--mu); font-size: 18px; max-width: 780px">The map and the HUD arrow are pictures, so they take a different route. The diagram follows each kind of data from the phone to the screen it ends up on.</p>
+<figure style="margin: 0 0 40px">
+<div style="overflow-x: auto; padding: 20px; border: 1px solid var(--ln); background: var(--bg)">
+<svg role="img" aria-label="How data moves from the phone through the head unit to the cockpit and HUD. The mod adds a few parts in the head unit and leaves the rest to the car's own software." viewBox="0 0 1160 540" style="display: block; width: 100%; min-width: 980px; height: auto; color: var(--mu); font-family: Inter, Arial, sans-serif">
+<defs><marker id="hw-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<rect x="0" y="34" width="170" height="456" style="fill:var(--bg);stroke:var(--ln)"/>
+<text x="85" y="22" text-anchor="middle" style="fill:var(--mu);font-size:12px;letter-spacing:1.5px">PHONE</text>
+<rect x="200" y="34" width="730" height="456" style="fill:var(--bg);stroke:var(--ln)"/>
+<text x="565" y="22" text-anchor="middle" style="fill:var(--mu);font-size:12px;letter-spacing:1.5px">HEAD UNIT (MH2P)</text>
+<rect x="960" y="34" width="200" height="456" style="fill:var(--bg);stroke:var(--ln)"/>
+<text x="1060" y="22" text-anchor="middle" style="fill:var(--mu);font-size:12px;letter-spacing:1.5px">COCKPIT AND HUD</text>
+<text x="216" y="54" style="fill:var(--act);font-size:11px;letter-spacing:1.5px">TURNS</text>
+<text x="216" y="230" style="fill:var(--act);font-size:11px;letter-spacing:1.5px">MAP</text>
+<text x="216" y="406" style="fill:var(--act);font-size:11px;letter-spacing:1.5px">MUSIC</text>
+<path d="M158 92H210" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M158 164H210" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M366 92H390" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M366 164H390" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M546 92H570" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M546 164H570" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M726 92H750" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M726 164H750" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M906 92H966" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M906 176H966" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M906 106H936V152H966" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M158 268H210" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M158 340H210" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M366 268H570" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M366 340H390" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M546 340H570" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M726 304H750" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M906 304H966" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M158 444H210" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M366 444H390" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M546 444H750" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<path d="M906 444H966" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#hw-arr)"/>
+<rect x="12" y="64" width="146" height="128" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="22" y="118" style="fill:var(--tx);font-size:13px;font-weight:500">Next turn</text>
+<text x="22" y="136" style="fill:var(--mu);font-size:11.5px">arrow, street,</text>
+<text x="22" y="150" style="fill:var(--mu);font-size:11.5px">distance, lanes</text>
+<rect x="12" y="240" width="146" height="128" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="22" y="287" style="fill:var(--tx);font-size:13px;font-weight:500">Cockpit map</text>
+<text x="22" y="305" style="fill:var(--mu);font-size:11.5px">a second map the</text>
+<text x="22" y="319" style="fill:var(--mu);font-size:11.5px">phone draws for</text>
+<text x="22" y="333" style="fill:var(--mu);font-size:11.5px">the cockpit</text>
+<rect x="12" y="416" width="146" height="56" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="22" y="441" style="fill:var(--tx);font-size:13px;font-weight:500">Now playing</text>
+<text x="22" y="459" style="fill:var(--mu);font-size:11.5px">title, artist, cover</text>
+<rect x="216" y="64" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="226" y="82" style="fill:var(--tx);font-size:13px;font-weight:500">Android Auto</text>
+<text x="226" y="100" style="fill:var(--mu);font-size:11.5px">receives the turns,</text>
+<text x="226" y="114" style="fill:var(--mu);font-size:11.5px">then drops them</text>
+<rect x="216" y="136" width="150" height="56" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="226" y="154" style="fill:var(--act);font-size:13px;font-weight:500">CarPlay hook</text>
+<text x="226" y="172" style="fill:var(--mu);font-size:11.5px">asks the iPhone</text>
+<text x="226" y="186" style="fill:var(--mu);font-size:11.5px">for its route</text>
+<rect x="396" y="64" width="150" height="128" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="406" y="104" style="fill:var(--act);font-size:13px;font-weight:500">Directions</text>
+<text x="406" y="122" style="fill:var(--mu);font-size:11.5px">reads the turns and</text>
+<text x="406" y="136" style="fill:var(--mu);font-size:11.5px">builds one guidance</text>
+<text x="406" y="150" style="fill:var(--mu);font-size:11.5px">model for junctions,</text>
+<text x="406" y="164" style="fill:var(--mu);font-size:11.5px">roundabouts and lanes</text>
+<rect x="576" y="64" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="586" y="82" style="fill:var(--tx);font-size:13px;font-weight:500">Navigation entries</text>
+<text x="586" y="100" style="fill:var(--mu);font-size:11.5px">the ones the car's</text>
+<text x="586" y="114" style="fill:var(--mu);font-size:11.5px">own nav fills in</text>
+<rect x="576" y="136" width="150" height="56" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="586" y="154" style="fill:var(--act);font-size:13px;font-weight:500">HUD arrow</text>
+<text x="586" y="172" style="fill:var(--mu);font-size:11.5px">draws the arrow in</text>
+<text x="586" y="186" style="fill:var(--mu);font-size:11.5px">a window of its own</text>
+<rect x="756" y="64" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="766" y="82" style="fill:var(--tx);font-size:13px;font-weight:500">BAP messages</text>
+<text x="766" y="100" style="fill:var(--mu);font-size:11.5px">VW's code tells</text>
+<text x="766" y="114" style="fill:var(--mu);font-size:11.5px">the cockpit</text>
+<rect x="756" y="136" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="766" y="154" style="fill:var(--tx);font-size:13px;font-weight:500">Video encoder</text>
+<text x="766" y="172" style="fill:var(--mu);font-size:11.5px">sends the window to</text>
+<text x="766" y="186" style="fill:var(--mu);font-size:11.5px">the HUD as video</text>
+<rect x="972" y="64" width="176" height="56" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="982" y="82" style="fill:var(--tx);font-size:13px;font-weight:500">Dial</text>
+<text x="982" y="100" style="fill:var(--mu);font-size:11.5px">arrow, street,</text>
+<text x="982" y="114" style="fill:var(--mu);font-size:11.5px">distance, lanes</text>
+<rect x="972" y="136" width="176" height="56" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="982" y="154" style="fill:var(--tx);font-size:13px;font-weight:500">Head-up display</text>
+<text x="982" y="172" style="fill:var(--mu);font-size:11.5px">our arrow, with street</text>
+<text x="982" y="186" style="fill:var(--mu);font-size:11.5px">and distance from BAP</text>
+<rect x="216" y="240" width="150" height="56" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="226" y="258" style="fill:var(--act);font-size:13px;font-weight:500">Android Auto hook</text>
+<text x="226" y="276" style="fill:var(--mu);font-size:11.5px">asks the phone for</text>
+<text x="226" y="290" style="fill:var(--mu);font-size:11.5px">a cockpit map</text>
+<rect x="216" y="312" width="150" height="56" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="226" y="330" style="fill:var(--act);font-size:13px;font-weight:500">CarPlay map hook</text>
+<text x="226" y="348" style="fill:var(--mu);font-size:11.5px">adds the cockpit as</text>
+<text x="226" y="362" style="fill:var(--mu);font-size:11.5px">a second display</text>
+<rect x="396" y="312" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="406" y="330" style="fill:var(--tx);font-size:13px;font-weight:500">CarPlay library</text>
+<text x="406" y="348" style="fill:var(--mu);font-size:11.5px">unlocks the stream,</text>
+<text x="406" y="362" style="fill:var(--mu);font-size:11.5px">as for the main screen</text>
+<rect x="576" y="240" width="150" height="128" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="586" y="280" style="fill:var(--act);font-size:13px;font-weight:500">Map renderer</text>
+<text x="586" y="298" style="fill:var(--mu);font-size:11.5px">draws the map at</text>
+<text x="586" y="312" style="fill:var(--mu);font-size:11.5px">1080p and 30 fps</text>
+<text x="586" y="326" style="fill:var(--mu);font-size:11.5px">and pauses it while</text>
+<text x="586" y="340" style="fill:var(--mu);font-size:11.5px">the map is hidden</text>
+<rect x="756" y="276" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="766" y="294" style="fill:var(--tx);font-size:13px;font-weight:500">Display manager</text>
+<text x="766" y="312" style="fill:var(--mu);font-size:11.5px">puts our window in</text>
+<text x="766" y="326" style="fill:var(--mu);font-size:11.5px">the map area</text>
+<rect x="972" y="276" width="176" height="56" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="982" y="294" style="fill:var(--tx);font-size:13px;font-weight:500">Map area</text>
+<text x="982" y="312" style="fill:var(--mu);font-size:11.5px">between the dials or</text>
+<text x="982" y="326" style="fill:var(--mu);font-size:11.5px">across the cockpit</text>
+<rect x="216" y="416" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="226" y="434" style="fill:var(--tx);font-size:13px;font-weight:500">Phone connection</text>
+<text x="226" y="452" style="fill:var(--mu);font-size:11.5px">tells the cockpit only</text>
+<text x="226" y="466" style="fill:var(--mu);font-size:11.5px">the phone's name</text>
+<rect x="396" y="416" width="150" height="56" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/>
+<text x="406" y="434" style="fill:var(--act);font-size:13px;font-weight:500">Music</text>
+<text x="406" y="452" style="fill:var(--mu);font-size:11.5px">sends the track the way</text>
+<text x="406" y="466" style="fill:var(--mu);font-size:11.5px">Bluetooth music goes</text>
+<rect x="756" y="416" width="150" height="56" style="fill:var(--sq);stroke:var(--sqb)"/>
+<text x="766" y="434" style="fill:var(--tx);font-size:13px;font-weight:500">BAP and pictures</text>
+<text x="766" y="452" style="fill:var(--mu);font-size:11.5px">VW's code sends the</text>
+<text x="766" y="466" style="fill:var(--mu);font-size:11.5px">text and the cover</text>
+<rect x="972" y="416" width="176" height="56" style="fill:var(--sq);stroke:var(--ln)"/>
+<text x="982" y="434" style="fill:var(--tx);font-size:13px;font-weight:500">Media panel</text>
+<text x="982" y="452" style="fill:var(--mu);font-size:11.5px">title, artist</text>
+<text x="982" y="466" style="fill:var(--mu);font-size:11.5px">and cover</text>
+<rect x="216" y="512" width="14" height="14" style="fill:var(--sq);stroke:var(--ac);stroke-width:1.5"/><text x="238" y="524" style="fill:var(--tx);font-size:12px">Parts of the mod</text>
+<rect x="370" y="512" width="14" height="14" style="fill:var(--sq);stroke:var(--sqb)"/><text x="392" y="524" style="fill:var(--tx);font-size:12px">The car's own software, unchanged</text>
+</svg>
+
+</div>
+<figcaption style="margin-top: 12px; color: var(--mu); font-size: 14px">Purple boxes are the mod's own parts. Everything else is the car's software doing what it normally does with the built-in navigation. On a phone, scroll sideways to see the whole diagram.</figcaption>
+</figure>
+<h3 style="margin: 0 0 16px; font-size: 22px; font-weight: 400">A turn, step by step</h3>
+<div style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px">
+<div style="flex: 1 1 160px; padding: 18px; border: 1px solid var(--ac); background: var(--sq)"><div style="font-size: 13px; color: var(--act)">01</div><b style="font-weight: 500">Phone</b><p style="margin: 4px 0 0; color: var(--mu); font-size: 14px">The phone sends the next turn over Android Auto or CarPlay.</p></div>
+<div style="flex: 1 1 160px; padding: 18px; border: 1px solid var(--ac); background: var(--sq)"><div style="font-size: 13px; color: var(--act)">02</div><b style="font-weight: 500">Read the data</b><p style="margin: 4px 0 0; color: var(--mu); font-size: 14px">Our code in the head unit picks up the turn before it gets dropped. For CarPlay, our hook asks the iPhone for it.</p></div>
+<div style="flex: 1 1 160px; padding: 18px; border: 1px solid var(--ac); background: var(--sq)"><div style="font-size: 13px; color: var(--act)">03</div><b style="font-weight: 500">Prepare directions</b><p style="margin: 4px 0 0; color: var(--mu); font-size: 14px">We use one guidance model for junctions, roundabouts and lanes.</p></div>
+<div style="flex: 1 1 160px; padding: 18px; border: 1px solid var(--ac); background: var(--sq)"><div style="font-size: 13px; color: var(--act)">04</div><b style="font-weight: 500">Pass to the car</b><p style="margin: 4px 0 0; color: var(--mu); font-size: 14px">We write the built-in navigation's entries, and VW's code updates the cockpit.</p></div>
+<div style="flex: 1 1 160px; padding: 18px; border: 1px solid var(--ac); background: var(--sq)"><div style="font-size: 13px; color: var(--act)">05</div><b style="font-weight: 500">Draw the HUD arrow</b><p style="margin: 4px 0 0; color: var(--mu); font-size: 14px">The HUD arrow is a picture, so we draw it in a window of our own, and the car sends that to the HUD.</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 40px; align-items: center">
+<img src="assets/img/hud-roundabout.jpg" alt="Head-up display drawing a roundabout with exit 3" style="flex: 1 1 360px; min-width: 0; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; border: 1px solid var(--ln)">
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
+<div><b style="font-weight: 500">No VW class is replaced.</b> <span style="color: var(--mu)">Our classes load in front of the HMI and attach at start. The build refuses any class with a VW name. The only file the install edits is the HMI start script, where it adds six lines and keeps a copy of the original.</span></div>
+<div><b style="font-weight: 500">The map and CarPlay parts live in memory.</b> <span style="color: var(--mu)">They change no file on the head unit. They're set up again at every start, so once you remove them the next start is stock.</span></div>
+<div><b style="font-weight: 500">CarPlay uses VW's functions.</b> <span style="color: var(--mu)">For the map, our hook calls the head unit's own CarPlay functions, and VW's code decrypts the stream.</span></div>
+<div><b style="font-weight: 500">The map stays steady.</b> <span style="color: var(--mu)">The renderer reads the stream to tell when to hold the picture and when to show it.</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tested" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-end; margin-bottom: 28px">
+<h2 style="flex: 1 1 420px; margin: 0; font-size: 40px; font-weight: 300">Built-in tests</h2>
+<p style="flex: 1 1 360px; margin: 0; color: var(--mu)">Every build runs the whole test suite before a card is made, and a full run takes about four minutes. If a bug only shows up in the car, it gets a bench test that fails without the fix before we call it fixed.</p>
+</div>
+<div class="stats" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--ln); border: 1px solid var(--ln)">
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">2,100+</div><div style="color: var(--mu)">Java tests, run with full bytecode checking</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">1,100+</div><div style="color: var(--mu)">Package and installer tests, run the way the ModKit runs them</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">794</div><div style="color: var(--mu)">Checks of the cockpit map part's start-up scripts</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">58 / 58</div><div style="color: var(--mu)">Bugs planted in the installer on purpose, and all of them caught</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">147</div><div style="color: var(--mu)">Checks of the HUD arrow program, plus 77 for its icon decoder</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">400</div><div style="color: var(--mu)">Damaged pictures fed to the icon decoder under AddressSanitizer</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">36</div><div style="color: var(--mu)">Bench sessions (18 Android Auto, 18 CarPlay) with no conflicts</div></div>
+<div style="padding: 26px; background: var(--bg)"><div style="font-size: 48px; font-weight: 300; color: var(--act)">22</div><div style="color: var(--mu)">Ways the car differs from the bench, each with its own test</div></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 40px; align-items: center">
+<figure style="flex: 1 1 460px; min-width: 0; margin: 0">
+<img src="assets/img/bench-dial.webp" alt="The bench's drawing of the cockpit dial, showing a right turn into Lab Street in 200 m" style="width: 100%; height: auto; display: block; border: 1px solid var(--ln)">
+<figcaption style="margin-top: 10px; color: var(--mu); font-size: 14px">The bench's version of the dial, drawn from the messages the head unit would send to the cockpit.</figcaption>
+</figure>
+<div style="flex: 1 1 360px; min-width: 0">
+<h3 style="margin: 0 0 12px; font-size: 24px; font-weight: 400">The test bench</h3>
+<p style="margin: 0 0 12px; color: var(--mu)">Most of the testing happens on a bench in the lab. The bench runs the head unit's own HMI software on a PC. We connect a real phone to it over Android Auto, or play back recorded CarPlay sessions, and it logs every message the HMI sends to the cockpit and the HUD.</p>
+<p style="margin: 0 0 12px; color: var(--mu)">From those messages the bench draws its own version of the dial and the HUD. The HUD arrow comes from the same drawing code the car runs, so we can check a turn long before it goes near the car.</p>
+<p style="margin: 0; color: var(--mu)">When the car does something the bench didn't, we teach the bench to do it too. The bench runs VW's software, so it stays in our lab and isn't part of the download.</p>
+</div>
+</div>
+<figure style="margin: 32px 0 0">
+<img src="assets/img/bench-app.webp" alt="The bench app with Android Auto connected: the head unit screen shows Google Maps and music in the middle, with the bench's cockpit dial and HUD views on the right and the controls on the left" style="width: 100%; aspect-ratio: 2468 / 1076; height: auto; display: block; border: 1px solid var(--ln)">
+<figcaption style="margin-top: 10px; color: var(--mu); font-size: 14px">The bench with a phone connected over Android Auto. The head unit screen is in the middle, and the cockpit and HUD views on the right are drawn from its messages.</figcaption>
+</figure>
+</section>
+
+<section id="compare" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0">
+<h2 style="margin: 0 0 10px; font-size: 40px; font-weight: 300">How this mod compares</h2>
+<p style="margin: 0 0 32px; color: var(--mu); font-size: 18px; max-width: 760px">This mod has the same goal as earlier mods. It passes the work to the car's own code, which handles the navigation data.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<article style="padding: 24px; border: 1px solid var(--ac); background: var(--row)"><div style="font-size: 13px; color: var(--act); letter-spacing: 1px">THIS MOD</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">Use the car's navigation</h3><p style="margin: 0; color: var(--mu); font-size: 15px">We write the same entries as VW's built-in navigation, and VW's code carries them. We draw the HUD arrow as video. Supports Android Auto and CarPlay. No VW class is replaced. GPL-3.0 and CC BY-NC-SA.</p></article>
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row)"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">FIFTHBRO · MH2P-CLUSTER</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">Send messages to the cluster</h3><p style="margin: 0; color: var(--mu); font-size: 15px">The original mod was made for Porsche. It sends cluster messages itself and sends them again every 2 s so native navigation cannot overwrite them. It changes head-unit files and makes a backup. Its binaries are obfuscated.</p></article>
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row)"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">A78C7</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">Read its own CarPlay stream</h3><p style="margin: 0; color: var(--mu); font-size: 15px">For China Touareg. It decrypts the CarPlay cockpit stream itself and sends HUD data for the HUD to draw as text. Android phones can use Baidu CarLife+ by cable on the centre screen and HUD, while the cockpit display stays stock. PolyForm Noncommercial since v22.</p></article>
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row)"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">C7 TOUAREG CARD</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">Repacked for P2869</h3><p style="margin: 0; color: var(--mu); font-size: 15px">This is a78c7 v19.4 with tweaks for Google Maps on an iPhone. It supports CarPlay only, with no Android Auto or HUD arrow.</p></article>
+</div>
+</section>
+
+<section id="quirks" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 8px 48px; align-items: baseline; margin-bottom: 28px">
+<h2 style="flex: 0 0 auto; margin: 0; font-size: 40px; font-weight: 300">Known issues</h2>
+<p style="flex: 1 1 420px; min-width: 0; margin: 0; color: var(--mu); font-size: 18px; max-width: 640px">Waze sends the car less than Google Maps or Apple Maps do. That's down to Waze, and no setting on our side changes it.</p>
+</div>
+<img src="assets/img/cockpit-full-view.webp" alt="The cockpit in full map view, with the next turn on a small dial on the left, the song on the right and the phone's map across the middle" style="width: 100%; aspect-ratio: 2000 / 730; object-fit: cover; display: block; border: 1px solid var(--ln); margin-bottom: 20px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 20px; align-items: stretch">
+<article style="padding: 22px 24px 6px; border: 1px solid var(--ln); border-top: 3px solid var(--ac); background: var(--row)"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 500">Waze</h3><span style="font-size: 13px; color: var(--mu)">4 issues</span></div><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">Dark cockpit map</div><div style="color: var(--mu); font-size: 15px">Waze always draws this map in night colours. That's built into the app.</div></li><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">No lanes</div><div style="color: var(--mu); font-size: 15px">Waze does not send lane data to the car.</div></li><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">Roundabouts without an exit</div><div style="color: var(--mu); font-size: 15px">The display uses a plain ring, with an exit number when Waze provides one.</div></li><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">No turns on CarPlay</div><div style="color: var(--mu); font-size: 15px">Waze does not send turn data over CarPlay.</div></li></ul></article>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<article style="padding: 22px 24px 6px; border: 1px solid var(--ln); border-top: 3px solid var(--ac); background: var(--row)"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 500">Google Maps and CarPlay</h3><span style="font-size: 13px; color: var(--mu)">2 issues</span></div><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">Late lanes</div><div style="color: var(--mu); font-size: 15px">Lanes added to a step later do not appear yet.</div></li><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">Frozen picture after unplug</div><div style="color: var(--mu); font-size: 15px">The last map can remain visible for up to 10 s.</div></li></ul></article>
+<article style="padding: 22px 24px 6px; border: 1px solid var(--ln); border-top: 3px solid var(--ac); background: var(--row)"><div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px"><h3 style="margin: 0; font-size: 20px; font-weight: 500">The car</h3><span style="font-size: 13px; color: var(--mu)">2 issues</span></div><ul style="margin: 0; padding: 0; list-style: none"><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">One car tested</div><div style="color: var(--mu); font-size: 15px">Tested on a Touareg CR, RHD, P2876. LHD is untested.</div></li><li style="padding: 16px 0; border-top: 1px solid var(--ln)"><div style="font-weight: 500">Wireless Android Auto</div><div style="color: var(--mu); font-size: 15px">Wireless Android Auto needs a USB adapter because the unit has no service for it.</div></li></ul></article>
+</div>
+</div>
+</section>
+
+<section id="install" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0">
+<div style="padding: 36px; border: 1px solid var(--ln); background: var(--bar)">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: flex-end; margin-bottom: 28px">
+<div style="flex: 1 1 420px; min-width: 0">
+<h2 style="margin: 0 0 10px; font-size: 36px; font-weight: 300">Install the mod</h2>
+<p style="margin: 0; color: var(--mu)">Do this parked, with the car on and the head unit fully started. You need an SD card or USB stick formatted as FAT32 (about 10 MB free is plenty) and the complete card from the download.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav/releases" style="padding: 13px 22px; background: var(--ac); color: #fff; font-weight: 500">Download 0.5.0</a><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav" style="padding: 12px 22px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx)">Read the docs</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px">
+<ol style="flex: 1 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
+<li style="display: flex; gap: 16px"><span style="flex: 0 0 34px; height: 34px; border: 1px solid var(--ac); color: var(--act); display: flex; align-items: center; justify-content: center">1</span><div><b style="font-weight: 500">Make the card</b><p style="margin: 4px 0 0; color: var(--mu)">Unzip the card so that the Data, Meta, Mods and Logs folders sit at the top level. It already contains LawPaul's MH2p SD ModKit, so there's nothing else to download. On a Mac, make the card in Terminal. Finder leaves hidden files behind that stop the update from starting. Don't change anything in Data or Meta: they're a signed update and the head unit rejects the card if a single byte is different.</p></div></li>
+<li style="display: flex; gap: 16px"><span style="flex: 0 0 34px; height: 34px; border: 1px solid var(--ac); color: var(--act); display: flex; align-items: center; justify-content: center">2</span><div><b style="font-weight: 500">Do a check run first</b><p style="margin: 4px 0 0; color: var(--mu)">Each of the three folders in Mods comes with a file called <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--tx)">checkonly.txt</code>. While it's there, that folder only looks at your head unit and changes nothing. Insert the card and the unit restarts into its software update and runs it by itself. Take the card out when the unit asks for it.</p></div></li>
+<li style="display: flex; gap: 16px"><span style="flex: 0 0 34px; height: 34px; border: 1px solid var(--ac); color: var(--act); display: flex; align-items: center; justify-content: center">3</span><div><b style="font-weight: 500">Read the logs</b><p style="margin: 4px 0 0; color: var(--mu)">Each folder writes its own log to the card's Logs folder. The last line of each should say CHECK-ONLY OK. If one says REFUSED, your unit isn't one that folder was made for. Nothing was changed, and the lines above it say what the installer found, including your software version.</p></div></li>
+<li style="display: flex; gap: 16px"><span style="flex: 0 0 34px; height: 34px; border: 1px solid var(--ac); color: var(--act); display: flex; align-items: center; justify-content: center">4</span><div><b style="font-weight: 500">Install</b><p style="margin: 4px 0 0; color: var(--mu)">Delete <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--tx)">checkonly.txt</code> from all three folders (on a Mac, run <code style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--tx)">dot_clean -m</code> on the card afterwards) and insert the card again. This time each log should end with INSTALLED. A folder that still has its checkonly.txt is only checked again.</p></div></li>
+<li style="display: flex; gap: 16px"><span style="flex: 0 0 34px; height: 34px; border: 1px solid var(--ac); color: var(--act); display: flex; align-items: center; justify-content: center">5</span><div><b style="font-weight: 500">Drive</b><p style="margin: 4px 0 0; color: var(--mu)">The unit starts with the mod. Connect your phone and start navigating. To change what the mod shows, open MENU › Mod settings. <a href="settings.html">Every setting is explained here</a>. To take it off again, there's an uninstall in the docs.</p></div></li>
+</ol>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="padding: 16px 18px; border: 1px solid var(--ln); background: var(--bg); font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.7; overflow-x: auto">
+<div style="color: var(--mu)">Logs/CockpitNav-Directions.log, after the check run</div>
+<div style="white-space: nowrap">VWCLUSTER RESULT: <span style="color: var(--act)">CHECK-ONLY OK</span> - this unit can take the overlay; nothing was changed</div>
+<div style="color: var(--mu); margin-top: 10px">and after the install</div>
+<div style="white-space: nowrap">VWCLUSTER RESULT: <span style="color: var(--act)">INSTALLED</span> - overlay 0.5.0 is in front of lsd.jxe from the next start</div>
+</div>
+<img src="assets/img/settings-main.webp" alt="The Mod settings page on the head unit" style="width: 100%; aspect-ratio: 1433 / 720; object-fit: cover; display: block; border: 1px solid var(--ln)">
+</div>
+</div>
+</div>
+</section>
+
+<section id="updates" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 0">
+<h2 style="margin: 0 0 10px; font-size: 40px; font-weight: 300">Recent updates</h2>
+<p style="margin: 0 0 28px; color: var(--mu); font-size: 18px; max-width: 760px">New versions and what changed in them will be listed here.</p>
+<article style="display: flex; flex-wrap: wrap; gap: 24px 40px; padding: 28px; border: 1px solid var(--ln); border-left: 3px solid var(--ac); background: var(--row)">
+<div style="flex: 0 0 180px">
+<div style="font-size: 32px; font-weight: 300; color: var(--act)">0.5.0</div>
+<div style="font-size: 14px; color: var(--mu)">First release</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0 0 12px">The first version on one card, with three parts that each install and uninstall on their own.</p>
+<ul style="margin: 0 0 16px; padding-left: 20px; color: var(--mu)">
+<li>Directions on the dial and the HUD for Android Auto and CarPlay: the turn arrow, street, distance and distance bar, lanes where the phone sends them, and the distance and time to your destination.</li>
+<li>The phone's map in the cockpit, for Android Auto and CarPlay.</li>
+<li>The song title, artist and cover from your phone in the cockpit's media panel.</li>
+<li>A Mod settings page on the head unit, with a switch for each part.</li>
+<li>A log collector that never records where you've been.</li>
+</ul>
+<a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav/releases" style="font-size: 15px">Release notes on GitHub ›</a>
+</div>
+</article>
+</section>
+
+<section id="credits" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 96px">
+<h2 style="margin: 0 0 10px; font-size: 40px; font-weight: 300">Credits and thank-yous</h2>
+<p style="margin: 0 0 28px; color: var(--mu); font-size: 18px; max-width: 760px">This mod stands on other people's work, and we're grateful for it.</p>
+<article style="padding: 32px; border: 1px solid var(--ac); background: var(--row); margin-bottom: 20px">
+<div style="font-size: 13px; color: var(--act); letter-spacing: 1px">FIFTHBRO · MH2P-CLUSTER</div>
+<h3 style="margin: 6px 0 12px; font-size: 26px; font-weight: 400">A huge thank you to fifthBro</h3>
+<p style="margin: 0 0 12px; max-width: 820px">fifthBro's mh2p-cluster mod for Porsche was the first to put phone navigation into the cockpit of an MH2p car, and it showed that the whole thing was possible. That groundwork is the reason this mod exists.</p>
+<p style="margin: 0; max-width: 820px; color: var(--mu)">Our guidance logic started as an adaptation of fifthBro's code: turning the phone's events into cockpit arrows, the roundabout handling, the distance bar, the distance steps and arrival. It's still credited in every file that came from it, under the same CC BY-NC-SA licence.</p>
+<div style="padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://github.com/fifthBro/mh2p-cluster" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px">github.com/fifthBro/mh2p-cluster<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div>
+</article>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px">
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row); display: flex; flex-direction: column"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">LAWPAUL</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">MH2p SD ModKit</h3><p style="margin: 0; color: var(--mu); font-size: 15px">The ModKit is what gets a mod onto the head unit in the first place. Every install of this mod runs on it.</p><div style="margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://github.com/LawPaul/MH2p_SD_ModKit" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px">View on GitHub<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row); display: flex; flex-direction: column"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">A78C7</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">Touareg notes</h3><p style="margin: 0; color: var(--mu); font-size: 15px">a78c7's Touareg CarPlay work and developer notes taught us a lot about how this head unit is put together.</p><div style="margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://github.com/a78c7/touareg-cn-carplay-mods" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px">View on GitHub<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row); display: flex; flex-direction: column"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">LUKA-DEV</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">QNX toolchain</h3><p style="margin: 0; color: var(--mu); font-size: 15px">We build the HUD arrow program and the CarPlay hooks with luka-dev's QNX toolchain.</p><div style="margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://github.com/luka-dev/qnx65-armv7-toolchain" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px">View on GitHub<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+<article style="padding: 24px; border: 1px solid var(--ln); background: var(--row); display: flex; flex-direction: column"><div style="font-size: 13px; color: var(--mu); letter-spacing: 1px">LIBSPNG AND MINIZ</div><h3 style="margin: 6px 0 10px; font-size: 20px; font-weight: 500">Open-source libraries</h3><p style="margin: 0; color: var(--mu); font-size: 15px">The HUD program uses libspng and miniz to read the phone's turn icons.</p><div style="margin-top: auto; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 18px"><a href="https://github.com/randy408/libspng" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px">libspng<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a><a href="https://github.com/richgel999/miniz" style="display: inline-flex; align-items: center; gap: 6px; font-size: 14px">miniz<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></article>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--ln)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; color: var(--mu)">
+<span style="flex: 2 1 360px">This project is not affiliated with Volkswagen, Google or Apple. Use it non-commercially and at your own risk. Change settings only while parked.</span>
+<span style="flex: 1 1 260px">This project builds on <a href="https://github.com/fifthBro/mh2p-cluster">fifthBro</a>'s mh2p-cluster. Thanks to <a href="https://github.com/LawPaul/MH2p_SD_ModKit">LawPaul</a>, <a href="https://github.com/a78c7/touareg-cn-carplay-mods">a78c7</a> and <a href="https://github.com/luka-dev/qnx65-armv7-toolchain">luka-dev</a>.</span>
+<a href="sponsor.html" style="flex: 0 0 auto">Sponsor this project</a>
+</div>
+</footer>
+
+</div>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

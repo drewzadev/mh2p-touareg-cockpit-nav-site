@@ -1,0 +1,6 @@
+# Design work and local tooling stay out of the repo
+designs/
+tools/
+.playwright-mcp/
+.prds/
+.DS_Store
