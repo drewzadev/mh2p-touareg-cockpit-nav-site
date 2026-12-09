@@ -6,7 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cockpit Nav: phone navigation for the VW Touareg cockpit</title>
 <meta name="description" content="An open-source mod that shows CarPlay and Android Auto navigation in the digital cockpit and head-up display of the third-generation VW Touareg.">
-<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
@@ -16,6 +18,7 @@ body{margin:0;background:var(--bg)}
 a{color:var(--act);text-decoration:none}a:hover{color:var(--tx)}
 @media (max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media (max-width:520px){.stats{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width:560px){.hd-sponsor{display:none!important}.fl-sponsor{left:12px!important;bottom:12px!important;padding:8px 14px!important;font-size:14px!important}}
 </style>
 </head>
 <body class="dk">
@@ -24,7 +27,7 @@ a{color:var(--act);text-decoration:none}a:hover{color:var(--tx)}
 
 <header style="border-bottom: 1px solid var(--ln); background: var(--bar)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
-<a href="#top" style="color: var(--tx); font-size: 20px; font-weight: 300; display: flex; align-items: center; gap: 10px"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21V12a4 4 0 0 1 4-4h8"/><path d="M15 4l4 4-4 4"/></svg>Cockpit Nav</a>
+<a href="#top" style="color: var(--tx); font-size: 20px; font-weight: 300; display: flex; align-items: center; gap: 10px"><img src="assets/img/logo.webp" alt="" width="32" height="32" style="display: block; border-radius: 50%">Cockpit Nav</a>
 <nav aria-label="Sections" style="flex: 1 1 480px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px">
 <a href="#features" style="color: var(--mu); padding: 10px 0">Features</a>
 <a href="#how" style="color: var(--mu); padding: 10px 0">How it works</a>
@@ -32,12 +35,13 @@ a{color:var(--act);text-decoration:none}a:hover{color:var(--tx)}
 <a href="settings.html" style="color: var(--mu); padding: 10px 0">Settings</a>
 <a href="#updates" style="color: var(--mu); padding: 10px 0">Updates</a>
 <a href="#credits" style="color: var(--mu); padding: 10px 0">Credits</a>
-<a href="sponsor.html" style="color: var(--mu); padding: 10px 0">Sponsor</a>
 </nav>
 <button type="button" data-theme-toggle aria-label="Switch to light theme" style="width: 44px; height: 44px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+<a href="sponsor.html" class="hd-sponsor" style="padding: 10px 16px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
 <a href="#install" style="padding: 11px 18px; background: var(--ac); color: #fff; font-weight: 500; font-size: 15px">Download 0.5.0</a>
 </div>
 </header>
+<a href="sponsor.html" class="fl-sponsor" aria-label="Sponsor this project" style="position: fixed; left: 20px; bottom: 20px; z-index: 50; padding: 11px 18px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; box-shadow: 0 8px 28px rgba(0,0,0,0.35)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
 
 <section id="top" style="position: relative; background: #000; color: #fff">
 <img src="assets/img/hero-cockpit.webp" alt="The Touareg's cockpit with the phone's map in the middle, the next turn on the left dial and the song playing on the right dial" style="width: 100%; height: 640px; object-fit: cover; display: block; opacity: 0.7">
@@ -310,7 +314,7 @@ a{color:var(--act);text-decoration:none}a:hover{color:var(--tx)}
 <h2 style="margin: 0 0 10px; font-size: 36px; font-weight: 300">Install the mod</h2>
 <p style="margin: 0; color: var(--mu)">Do this parked, with the car on and the head unit fully started. You need an SD card or USB stick formatted as FAT32 (about 10 MB free is plenty) and the complete card from the download.</p>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav/releases" style="padding: 13px 22px; background: var(--ac); color: #fff; font-weight: 500">Download 0.5.0</a><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav" style="padding: 12px 22px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx)">Read the docs</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav/releases" style="padding: 13px 22px; background: var(--ac); color: #fff; font-weight: 500">Download 0.5.0</a><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav" style="padding: 12px 22px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx)">Read the docs</a><a href="sponsor.html" style="padding: 12px 22px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx); font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a></div>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 32px">
 <ol style="flex: 1 1 460px; min-width: 0; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px">
