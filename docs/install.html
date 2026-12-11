@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: CC-BY-NC-SA-4.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installation steps · Cockpit Nav</title>
+<meta name="description" content="Step by step: check, install and set up Cockpit Nav on a VW Touareg MH2p head unit, what to do if something goes wrong, and how to undo it.">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="assets/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:var(--bg)}
+.dk{--spbg:#2e1624;--spln:#7a3a5e;--bg:#000;--bg2:#0d0d0d;--bar:linear-gradient(#161616,#0b0b0b 70%,#000);--row:linear-gradient(#212121,#181818);--sq:#191919;--sqb:#474747;--tx:#e6e6e6;--mu:#9a9a9a;--ln:#2f2f2f;--ac:#5d56d8;--act:#a7a3f7;--ph:#111;--chip:#1c1b33}
+.lt{--spbg:#fce8f2;--spln:#e3a3c4;--bg:#f4f4f6;--bg2:#e9e9ed;--bar:linear-gradient(#ffffff,#f3f3f5 70%,#ececef);--row:linear-gradient(#ffffff,#f6f6f8);--sq:#ffffff;--sqb:#b9b9c0;--tx:#161616;--mu:#55555c;--ln:#d6d6dc;--ac:#5d56d8;--act:#4b45c4;--ph:#e4e4e8;--chip:#ebeafd}
+a{color:var(--act);text-decoration:none}a:hover{color:var(--tx)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+code{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--tx)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;font-size:13px;line-height:1.3;border:1px solid var(--sqb);color:var(--tx);background:var(--sq);max-width:100%;box-sizing:border-box;white-space:nowrap;flex-wrap:wrap}
+.pill svg{flex:0 0 auto}.pill>span.pe{white-space:normal}
+.pill.now svg{color:var(--act)}
+.pill.conn svg{color:#3fa98a}
+.pill.restart svg{color:#d08a2c}
+.pe{color:var(--mu)}
+.grp{padding:88px 0 0}
+.gtop{display:flex;flex-wrap:wrap;gap:28px 48px;align-items:center;margin:0 0 28px}
+.gh{flex:1 1 380px;min-width:0}
+.gh h2{margin:4px 0 10px;font-size:40px;font-weight:300}
+.gh p{margin:0;color:var(--mu);font-size:18px}
+.gn{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--act)}
+.idx{margin:22px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.idx a{display:inline-flex;align-items:center;gap:12px;color:var(--tx)}.idx a:hover{color:var(--act)}
+.mk{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;font-size:13px;font-weight:600;line-height:1}
+.shot{flex:1 1 560px;min-width:0;max-width:680px;margin:0}
+.shotf{position:relative}
+.shot img{width:100%;aspect-ratio:1433/720;display:block;border:1px solid var(--ln)}
+.pin{position:absolute;left:31%;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(0,0,0,.55)}
+.shot figcaption{margin-top:10px;font-size:14px;color:var(--mu)}
+.sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(440px,1fr));gap:20px;align-items:start}
+.set{padding:24px;border:1px solid var(--ln);background:var(--row)}
+.sh{margin:0 0 10px}
+.sh h3{margin:0;font-size:22px;font-weight:500;display:flex;align-items:center;gap:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.sd{margin:0 0 16px;color:var(--mu)}
+.chs{border-top:1px solid var(--ln)}
+.ch{display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.cv{flex:0 0 160px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.cn{font-weight:500}
+.def{font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:2px 7px;color:var(--act);border:1px solid var(--ac);background:var(--chip)}
+.ct{flex:1 1 220px;min-width:0}
+.note{margin:14px 0 0;padding:10px 14px;border-left:3px solid var(--ac);background:var(--bg2);font-size:15px;color:var(--mu)}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln)}
+.key>div{padding:22px;background:var(--bg)}
+.key b{display:block;font-weight:500;margin:10px 0 4px}
+.key p{margin:0;color:var(--mu);font-size:15px}
+.sym{display:inline-flex;align-items:center;gap:10px;padding:6px 12px;border:1px solid var(--sqb);background:var(--sq);font-size:15px;min-height:22px}
+.jump{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.jump a{display:block;padding:18px 20px;border:1px solid var(--ln);background:var(--row);color:var(--tx)}
+.jump a:hover{border-color:var(--ac)}
+.jump span{display:block;font-size:13px;color:var(--mu);margin-top:4px}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:18px}
+.steps li{display:flex;gap:16px}
+.steps .num{flex:0 0 34px;height:34px;border:1px solid var(--ac);color:var(--act);display:flex;align-items:center;justify-content:center}
+.steps p{margin:4px 0 0;color:var(--mu)}
+.box{padding:32px;border:1px solid var(--ln);background:var(--row)}
+.box h3{margin:0 0 10px;font-size:22px;font-weight:500}
+.box p{margin:0 0 10px;color:var(--mu)}.box p:last-child{margin:0}
+@media (max-width:640px){.gh h2{font-size:32px}.cv{flex-basis:100%}.sets{grid-template-columns:1fr}.set{padding:18px}.pin{width:20px;height:20px;font-size:11px}h1.ttl{font-size:44px!important}}
+@media (max-width:560px){.hd-sponsor{display:none!important}.fl-sponsor{left:12px!important;bottom:12px!important;padding:8px 14px!important;font-size:14px!important}}
+.tbl{width:100%;border-collapse:collapse;border:1px solid var(--ln);background:var(--row)}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--ln)}
+.tbl th{font-weight:500;font-size:14px;color:var(--mu);background:var(--bg2)}
+.tbl td:first-child{width:34%;font-weight:500}.tbl td:last-child{color:var(--mu)}
+.why{margin:0;padding:0;list-style:none;border-top:1px solid var(--ln)}
+.why li{padding:14px 0;border-bottom:1px solid var(--ln);color:var(--mu)}.why li b{color:var(--tx);font-weight:500}
+.sub{margin:10px 0 0;padding:0 0 0 18px;color:var(--mu)}.sub li{margin:4px 0}
+@media (max-width:640px){.tbl td,.tbl th{padding:12px}.tbl td:first-child{width:40%}}
+</style>
+</head>
+<body class="dk">
+<script>try{if(localStorage.getItem('theme')==='light')document.body.className='lt'}catch(e){}</script>
+<div style="background: var(--bg); color: var(--tx); font-family: Inter, 'Helvetica Neue', Arial, sans-serif; font-size: 16px; line-height: 1.55; min-height: 100vh">
+
+<header style="border-bottom: 1px solid var(--ln); background: var(--bar)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px">
+<a href="index.html" style="color: var(--tx); font-size: 20px; font-weight: 300; display: flex; align-items: center; gap: 10px"><img src="assets/img/cockpit-logo.webp" alt="" width="67" height="30" style="display: block">Cockpit Nav</a>
+<nav aria-label="Installation sections" style="flex: 1 1 480px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px">
+<a href="index.html" style="color: var(--mu); padding: 10px 0">‹ Main page</a>
+<a href="#check" style="color: var(--mu); padding: 10px 0">1. Check</a>
+<a href="#install" style="color: var(--mu); padding: 10px 0">2. Install</a>
+<a href="#settings" style="color: var(--mu); padding: 10px 0">3. Settings</a>
+<a href="#problems" style="color: var(--mu); padding: 10px 0">Problems</a>
+<a href="#help" style="color: var(--mu); padding: 10px 0">Help</a>
+<a href="#undo" style="color: var(--mu); padding: 10px 0">Undo</a>
+</nav>
+<button type="button" data-theme-toggle aria-label="Switch to light theme" style="width: 44px; height: 44px; border: 1px solid var(--sqb); background: var(--sq); color: var(--tx); display: flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+<a href="sponsor.html" class="hd-sponsor" style="padding: 10px 16px; border: 1px solid var(--spln); background: var(--spbg); color: var(--tx); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; font-size: 15px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
+<a href="index.html" style="padding: 11px 18px; background: var(--ac); color: #fff; font-weight: 500; font-size: 15px">Download 0.6.5</a>
+</div>
+</header>
+<a href="sponsor.html" class="fl-sponsor" aria-label="Sponsor this project" style="position: fixed; left: 20px; bottom: 20px; z-index: 50; padding: 11px 18px; border: 1px solid var(--spln); background: var(--spbg); color: var(--tx); font-weight: 500; display: inline-flex; align-items: center; gap: 8px; font-size: 15px; box-shadow: 0 8px 28px rgba(0,0,0,0.35)"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
+
+<section id="top" style="border-bottom: 1px solid var(--ln); background: var(--bg2)">
+<div class="wrap" style="padding-top: 72px; padding-bottom: 72px; display: flex; flex-wrap: wrap; gap: 36px 56px; align-items: center">
+<div style="flex: 1 1 520px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--act)">Installation</p>
+<h1 class="ttl" style="margin: 0 0 18px; font-size: 56px; line-height: 1.05; font-weight: 300">Installation steps</h1>
+<p style="margin: 0 0 16px; font-size: 19px">These are the full steps for putting Cockpit Nav 0.6.5 on your head unit. The card checks your unit first and changes nothing until you tell it to install.</p>
+<p style="margin: 0; color: var(--mu)">You need an SD card formatted as FAT32 and the card zip from the download. Do every step parked, with the engine running.</p>
+</div>
+<div style="flex: 1 1 320px; min-width: 0; padding: 26px 28px; border: 1px solid var(--ln); background: var(--row)">
+<div style="font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--mu); margin-bottom: 4px">On this page</div>
+<ol class="idx">
+<li><a href="#check"><span class="mk">1</span>Check-only run</a></li>
+<li><a href="#install"><span class="mk">2</span>Install</a></li>
+<li><a href="#settings"><span class="mk">3</span>Settings for your car</a></li>
+<li><a href="#problems"><span class="mk">?</span>If something goes wrong</a></li>
+<li><a href="#help"><span class="mk">?</span>Getting help and sending logs</a></li>
+<li><a href="#undo"><span class="mk">↺</span>Undo and the rescue card</a></li>
+</ol>
+</div>
+</div>
+</section>
+
+<section id="check" class="grp">
+<div class="wrap">
+<div class="gtop"><div class="gh"><div class="gn">Step 1</div><h2>Check-only run</h2><p>This run checks your unit and changes nothing.</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
+<ol class="steps" style="flex: 1 1 520px; min-width: 0">
+<li><span class="num">1</span><div><b style="font-weight: 500">Prepare the card</b><p>Use an SD card formatted as FAT32. Any size works, and it needs about 10 MB free.</p></div></li>
+<li><span class="num">2</span><div><b style="font-weight: 500">Copy the files</b><p>Unzip the card zip so that the <code>Data</code>, <code>Meta</code>, <code>Mods</code> and <code>Logs</code> folders sit at the top level of the card. Don't change anything in <code>Data</code> or <code>Meta</code>: they're signed.</p><p>On a Mac you can copy with Finder, but run <code>dot_clean -m /Volumes/&lt;CARD&gt;</code> in Terminal before you eject the card. Finder leaves hidden <code>._</code> files that stop the update.</p></div></li>
+<li><span class="num">3</span><div><b style="font-weight: 500">Get the car ready</b><p>Park the car with the engine running and wait until the head unit has fully started, so that CarPlay or Android Auto could be used.</p></div></li>
+<li><span class="num">4</span><div><b style="font-weight: 500">Run the card</b><p>Insert the card. The unit restarts into its software update and runs it by itself. Take the card out when the unit asks you to.</p></div></li>
+<li><span class="num">5</span><div><b style="font-weight: 500">Read the logs</b><p>On a computer, open the three logs in the card's <code>Logs</code> folder: <code>CockpitNav-Directions.log</code>, <code>CockpitNav-AndroidAutoMap.log</code> and <code>CockpitNav-CarPlay.log</code>. Each one should end with <code>RESULT: CHECK-ONLY OK</code>.</p><p><code>REFUSED</code> means nothing was changed. The line above it says why: the firmware isn't one the card knows, another mod has changed a stock file, or something else is already loaded into the same program.</p></div></li>
+</ol>
+<div class="box" style="flex: 1 1 420px; min-width: 0">
+<h3>What a REFUSED usually means</h3>
+<ul class="why">
+<li><b><code>… (size differs)</code> or <code>… content differs</code> on a file.</b> That file isn't the stock one, usually because another mod replaced or patched it. The line names the file, so you can tell which mod changed it.</li>
+<li><b><code>checksum tool …</code> or <code>STOCK FILES NOT CHECKED</code>.</b> The card's own check tool couldn't run on your unit. Nothing was changed. Please <a href="#help">report it</a> with the logs.</li>
+<li><b>In CarPlay:</b> <code>dio_manager</code>, <code>libesoiap2.so</code> or <code>libairplay.so</code> aren't stock, or the CarPlay entry in <code>smartphone_integrator.json</code> already loads something (<code>LD_PRELOAD</code>). A wireless or full-screen CarPlay mod has probably changed these. The Android Auto and Directions parts can still go in without the CarPlay part.</li>
+<li><b>In Directions:</b> <code>lsd.sh</code> or <code>lsd.jxe</code> isn't stock, usually because another mod added its own JAR. Don't try to force it.</li>
+<li><b>In AndroidAutoMap:</b> <code>gal</code>, <code>libautoreceiver.so</code> or <code>smartphone_integrator</code> differ, or another mod already hooks Android Auto (<code>LD_PRELOAD</code> in <code>smartphone_integrator.json</code>).</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="support" class="wrap" style="padding-top: 88px">
+<div style="padding: 28px 32px; border: 1px solid var(--spln); border-left: 4px solid #db61a2; background: var(--spbg); display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px">
+<div style="flex: 0 0 auto; display: flex"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg></div>
+<div style="flex: 1 1 480px; min-width: 0">
+<h2 style="margin: 0 0 8px; font-size: 26px; font-weight: 400">Support Cockpit Nav</h2>
+<p style="margin: 0; color: var(--mu)">I work on Cockpit Nav in my spare time, and it's free to use. If it's useful to you, a donation helps me keep it going. The money goes towards a bench set, so I can test new versions on my desk before they go into a car.</p>
+</div>
+<a href="sponsor.html" style="flex: 0 0 auto; padding: 12px 22px; border: 1px solid var(--spln); background: var(--sq); color: var(--tx); font-weight: 500; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#db61a2"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 5.9 3.9 4.4 7.3C19.5 16.4 12 21 12 21z"/></svg>Sponsor</a>
+</div>
+</section>
+
+<section id="install" class="grp">
+<div class="wrap">
+<div class="gtop"><div class="gh"><div class="gn">Step 2</div><h2>Install</h2><p>Run the card again with the check turned off.</p></div></div>
+<ol class="steps" style="max-width: 820px">
+<li><span class="num">1</span><div><b style="font-weight: 500">Turn off the check</b><p>Delete <code>checkonly.txt</code> from all three folders in the card's <code>Mods</code> folder. To install only some parts, delete it only from the folders of the parts you want. On a Mac, run <code>dot_clean -m</code> on the card afterwards.</p></div></li>
+<li><span class="num">2</span><div><b style="font-weight: 500">Run the card again</b><p>Parked, engine running and the unit fully started: insert the card again, and take it out when the unit asks.</p></div></li>
+<li><span class="num">3</span><div><b style="font-weight: 500">Read the logs</b><p>The log of each folder you installed should now end with <code>RESULT: INSTALLED</code>.</p><p><code>FAILED</code> means it couldn't finish, and the lines above it say why and what to do. The other folders aren't affected. Don't drive with that part until it's sorted. If the log doesn't make the fix clear, <a href="#undo">uninstall that folder</a> and <a href="#help">report it</a> with the logs.</p></div></li>
+<li><span class="num">4</span><div><b style="font-weight: 500">Find Mod settings</b><p>Give the unit a minute after it restarts. About 15 to 30 seconds after the start, a Mod settings tile appears under MENU. Open it: you should see the mod logo and "Version 0.6.5".</p></div></li>
+<li><span class="num">5</span><div><b style="font-weight: 500">Keep a rescue card ready</b><p>Make the <a href="#undo">rescue card</a> now, so you have it if the unit ever fails to start properly.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="settings" class="grp">
+<div class="wrap">
+<div class="gtop"><div class="gh"><div class="gn">Step 3</div><h2>Settings for your car</h2><p>Change settings only while parked.</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="box" style="flex: 1 1 440px; min-width: 0">
+<h3>Steering wheel side</h3>
+<p>The default is Right, for right-hand-drive cars that drive on the left. If your car is left-hand drive, change it to Left under Turn arrows › Steering wheel side. Nothing else needs setting.</p>
+</div>
+<div class="box" style="flex: 1 1 440px; min-width: 0">
+<h3>Switching parts off</h3>
+<p>Five switches on the page turn single parts off again without a card:</p>
+<ul class="sub"><li>Android Auto directions on dial and HUD</li><li>Android Auto map in cockpit</li><li>CarPlay directions on dial and HUD</li><li>CarPlay map in cockpit</li><li>Music info in cockpit</li></ul>
+<p style="margin-top: 12px">The phone switches take effect at that phone's next connection, so unplug it and plug it in again. Music info takes effect after a restart.</p>
+</div>
+</div>
+<p style="margin: 20px 0 0"><a href="settings.html" style="font-weight: 500">Every setting is explained on the settings page ›</a></p>
+</div>
+</section>
+
+<section id="problems" class="grp">
+<div class="wrap">
+<div class="gtop"><div class="gh"><h2>If something goes wrong</h2><p>Most problems only need one part switched off or one restart.</p></div></div>
+<table class="tbl">
+<thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td><code>REFUSED</code> in a log</td><td>Nothing was changed. See <a href="#check">what a REFUSED usually means</a>. If you can't tell why, <a href="#help">report it</a> with the logs.</td></tr>
+<tr><td><code>FAILED</code> in a log</td><td>Don't drive with that part until it's sorted. <a href="#help">Report it</a> with the logs and photos of the screen.</td></tr>
+<tr><td>One feature misbehaves (map, arrows or music)</td><td>Switch that part off in Mod settings, then unplug the phone and plug it in again. Note the time and collect the logs with a <a href="#help">live log card</a>.</td></tr>
+<tr><td>No Mod settings tile</td><td>Wait a minute and restart the head unit once. If it's still missing, report it with the logs.</td></tr>
+<tr><td>CarPlay or Android Auto won't connect any more</td><td>Switch off the matching cockpit switches and connect again. If it still fails, <a href="#undo">uninstall that folder</a>.</td></tr>
+<tr><td>The screen freezes or the unit restarts by itself</td><td>Restart the head unit by holding the infotainment power button until it restarts, and note how often it happens. The CarPlay parts turn themselves off after 3 crashes in 5 minutes, and the Android Auto part goes back to stock after 3 failed starts.</td></tr>
+<tr><td>The unit doesn't start properly or keeps restarting</td><td>Use the <a href="#undo">rescue card</a>.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="help" class="grp">
+<div class="wrap">
+<div class="gtop"><div class="gh"><h2>Getting help and sending logs</h2><p>Report problems as a GitHub issue, or post them on the ClubTouareg.com forum. A link to the Cockpit Nav thread on the forum will be added here once it's open.</p></div>
+<div style="flex: 0 0 auto"><a href="https://github.com/drewzadev/mh2p-touareg-cockpit-nav/issues" style="padding: 13px 22px; background: var(--ac); color: #fff; font-weight: 500; display: inline-flex; align-items: center; gap: 8px">Open a GitHub issue<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="box" style="flex: 1 1 440px; min-width: 0">
+<h3>Install logs</h3>
+<p>The three <code>Logs/CockpitNav-*.log</code> files, after every card run. Running any ModKit card, even the check-only one again, also moves the start logs <code>CockpitNav-*-Persist.log</code> and <code>*-starts.log</code> onto the card.</p>
+<h3 style="margin-top: 26px">With every report</h3>
+<p>The version from the Mod settings page, your firmware, which phone and app, wired or wireless, and what you did just before the problem.</p>
+<p class="note" style="margin-top: 18px">The log copies leave out street names, addresses and coordinates, but have a quick read before you post them, because issues and forum posts are public. Keep your VIN, number plates and location out of photos, or switch off location on the camera.</p>
+</div>
+<div class="box" style="flex: 1 1 440px; min-width: 0">
+<h3>Live log card</h3>
+<p>Use a second card for this. It doesn't need the ModKit.</p>
+<ol class="steps" style="margin-top: 16px">
+<li><span class="num">1</span><div><p style="margin: 4px 0 0">Format a card as FAT32 and make two empty folders at the top: <code>vwcluster_logs</code> and <code>vwaamap_logs</code>.</p></div></li>
+<li><span class="num">2</span><div><p style="margin: 4px 0 0">Insert it within 10 minutes of the unit starting, and leave it in during the test.</p></div></li>
+<li><span class="num">3</span><div><p style="margin: 4px 0 0">The unit copies its logs there once a minute (<code>vwcluster_logs/start-N/…</code>). Take the card out about a minute after the problem you want caught.</p></div></li>
+<li><span class="num">4</span><div><p style="margin: 4px 0 0">Zip both folders and attach them to your report, with the times of the problems. If the folders stay empty, say so, because that tells us something too.</p></div></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+
+<section id="undo" class="grp" style="padding-bottom: 88px">
+<div class="wrap">
+<div class="gtop"><div class="gh"><h2>Undo and the rescue card</h2><p>The mod never touches coding or adaptations, and a head unit restart always brings back the stock HUD picture.</p></div></div>
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="box" style="flex: 1 1 440px; min-width: 0">
+<h3>Undo one part</h3>
+<ol class="steps" style="margin-top: 16px">
+<li><span class="num">1</span><div><p style="margin: 4px 0 0">On the card, in that part's folder in <code>Mods</code>, rename <code>uninstall.txt.template</code> to <code>uninstall.txt</code>.</p></div></li>
+<li><span class="num">2</span><div><p style="margin: 4px 0 0">Run the card. Its log should end with <code>RESULT: UNINSTALLED</code>.</p></div></li>
+<li><span class="num">3</span><div><p style="margin: 4px 0 0">Rename the file back afterwards, so the next run doesn't uninstall again.</p></div></li>
+</ol>
+<p style="margin-top: 16px">To undo everything, do this in all three folders and run the card once.</p>
+</div>
+<div class="box" style="flex: 1 1 440px; min-width: 0">
+<h3>Rescue card</h3>
+<p>For a unit that won't start properly. Copy <code>Mods/CockpitNav-Directions/failsafe.sh</code> to the top level of an otherwise empty FAT32 card, and start the unit with the card inserted. It restarts once and removes all three parts.</p>
+<p>Then take the card out or delete the file, or it acts again at every start.</p>
+<p>It hasn't been needed on a car yet. If you ever use it, please mention it in a report.</p>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--ln)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 14px; color: var(--mu)">
+<span style="flex: 2 1 360px">This project isn't affiliated with Volkswagen, Google or Apple. Use it for non-commercial purposes and at your own risk. Only install and change settings while parked.</span>
+<span style="flex: 1 1 260px"><a href="index.html">‹ Back to the main page</a></span>
+</div>
+</footer>
+
+</div>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>

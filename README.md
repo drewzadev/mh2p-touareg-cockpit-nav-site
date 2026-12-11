@@ -10,6 +10,7 @@ plain static site with no build step. The site itself is in `docs/`, which GitHu
 | --- | --- |
 | `docs/index.html` | The main page |
 | `docs/settings.html` | What each Mod settings screen does |
+| `docs/install.html` | Installation steps: check, install, settings, problems, getting help and undo |
 | `docs/sponsor.html` | Donations, with a US dollar to rand converter for the Yoco page |
 
 `docs/assets/img/` holds the pictures, `docs/assets/js/theme.js` the dark and light theme switch (remembered between
