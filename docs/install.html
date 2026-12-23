@@ -150,12 +150,13 @@ section[style*="padding-bottom: 9"],section[style*="padding-bottom: 88px"]{paddi
 <div style="flex: 1 1 520px; min-width: 0">
 <p style="margin: 0 0 12px; font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--act)">Installation</p>
 <h1 class="ttl" style="margin: 0 0 18px; font-size: 56px; line-height: 1.05; font-weight: 300">Installation steps</h1>
-<p style="margin: 0 0 16px; font-size: 19px">These are the full steps for putting Cockpit Nav 0.6.5 on your head unit. The card checks your unit first and changes nothing until you tell it to install.</p>
+<p style="margin: 0 0 16px; font-size: 19px">These are the full steps for putting Cockpit Nav 0.6.5 on your head unit. The card checks your unit first, and Cockpit Nav isn't installed until you tell it to. The ModKit that runs the card sets up a few parts of its own on every run, even a check, and they stay on the unit. See <a href="#changes">what a card run changes</a>.</p>
 <p style="margin: 0; color: var(--mu)">You need an SD card formatted as FAT32 and the card zip from the download. Do every step parked, with the engine running.</p>
 </div>
 <div style="flex: 1 1 320px; min-width: 0; padding: 26px 28px; border: 1px solid var(--ln); background: var(--row)">
 <div style="font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--mu); margin-bottom: 4px">On this page</div>
 <ol class="idx">
+<li><a href="#changes"><span class="mk">i</span>What a card run changes</a></li>
 <li><a href="#check"><span class="mk">1</span>Check-only run</a></li>
 <li><a href="#install"><span class="mk">2</span>Install</a></li>
 <li><a href="#settings"><span class="mk">3</span>Settings for your car</a></li>
@@ -167,22 +168,47 @@ section[style*="padding-bottom: 9"],section[style*="padding-bottom: 88px"]{paddi
 </div>
 </section>
 
+<section id="changes" class="grp">
+<div class="wrap">
+<div class="gtop"><div class="gh"><div class="gn">Before you start</div><h2>What a card run changes</h2><p>Two things on the card can change your unit: Cockpit Nav, and LawPaul's MH2p SD ModKit, the separate installer that runs it.</p></div></div>
+<table class="tbl" style="table-layout: fixed">
+<thead><tr><th style="width: 31%; box-sizing: border-box">Card run</th><th style="width: 37%; box-sizing: border-box">Cockpit Nav</th><th>The ModKit</th></tr></thead>
+<tbody>
+<tr><td>Check-only, or a log says REFUSED</td><td>Not installed. It changes no stock file.</td><td>Sets up its own parts and stores a copy of our start-up scripts.</td></tr>
+<tr><td>Install</td><td>Adds its own files, and six lines to one stock start script. It keeps a backup of that script.</td><td>The same as in a check.</td></tr>
+<tr><td>After an uninstall</td><td>Removed, with its start-up scripts. Only your Mod settings choices stay.</td><td>Its own parts stay.</td></tr>
+</tbody>
+</table>
+<div class="box" style="margin-top: 20px">
+<h3>The ModKit's own parts</h3>
+<p>The ModKit sets these up on every card run, whatever our logs say:</p>
+<ul class="why" style="overflow-wrap: anywhere">
+<li><b>A start script in place of <code>servicemgrmibhigh</code></b>, the program in <code>/mnt/app/eso/bin</code> that starts the unit's services. The original is kept beside it as <code>servicemgrmibhigh0</code>, and the script starts it first.</li>
+<li><b><code>modkit_persist.sh</code> in <code>/mnt/ota/modkit</code>.</b> It runs at every start. It starts the stored start-up scripts of each mod, and runs a <code>failsafe.sh</code> if it finds one at the top level of an inserted card or USB stick.</li>
+<li><b>Its logs</b> in <code>/mnt/ota/modkit/Logs</code>.</li>
+</ul>
+<p style="margin-top: 16px">If Cockpit Nav isn't installed, our stored scripts only write a log line at each start and stop there. When our logs say "nothing was changed", they mean Cockpit Nav only.</p>
+<p class="note" style="margin-top: 16px">There's no uninstall for the ModKit's parts. If you don't want them on your unit, don't run the card, not even for a check. <a href="#modkit-stays">More about this under Undo</a>.</p>
+</div>
+</div>
+</section>
+
 <section id="check" class="grp">
 <div class="wrap">
-<div class="gtop"><div class="gh"><div class="gn">Step 1</div><h2>Check-only run</h2><p>This run checks your unit and changes nothing.</p></div></div>
+<div class="gtop"><div class="gh"><div class="gn">Step 1</div><h2>Check-only run</h2><p>This run checks your unit and doesn't install Cockpit Nav. The ModKit still <a href="#changes">sets up its own parts</a>.</p></div></div>
 <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
 <ol class="steps" style="flex: 1 1 520px; min-width: 0">
 <li><span class="num">1</span><div><b style="font-weight: 500">Prepare the card</b><p>Use an SD card formatted as FAT32. Any size works, and it needs about 10 MB free.</p></div></li>
 <li><span class="num">2</span><div><b style="font-weight: 500">Copy the files</b><p>Unzip the card zip so that the <code>Data</code>, <code>Meta</code>, <code>Mods</code> and <code>Logs</code> folders sit at the top level of the card. Don't change anything in <code>Data</code> or <code>Meta</code>: they're signed.</p><p>On a Mac you can copy with Finder, but run <code>dot_clean -m /Volumes/&lt;CARD&gt;</code> in Terminal before you eject the card. Finder leaves hidden <code>._</code> files that stop the update.</p></div></li>
 <li><span class="num">3</span><div><b style="font-weight: 500">Get the car ready</b><p>Park the car with the engine running and wait until the head unit has fully started, so that CarPlay or Android Auto could be used.</p></div></li>
 <li><span class="num">4</span><div><b style="font-weight: 500">Run the card</b><p>Insert the card. The unit restarts into its software update and runs it by itself. Take the card out when the unit asks you to.</p></div></li>
-<li><span class="num">5</span><div><b style="font-weight: 500">Read the logs</b><p>On a computer, open the three logs in the card's <code>Logs</code> folder: <code>CockpitNav-Directions.log</code>, <code>CockpitNav-AndroidAutoMap.log</code> and <code>CockpitNav-CarPlay.log</code>. Each one should end with <code>RESULT: CHECK-ONLY OK</code>.</p><p><code>REFUSED</code> means nothing was changed. The line above it says why: the firmware isn't one the card knows, another mod has changed a stock file, or something else is already loaded into the same program.</p></div></li>
+<li><span class="num">5</span><div><b style="font-weight: 500">Read the logs</b><p>On a computer, open the three logs in the card's <code>Logs</code> folder: <code>CockpitNav-Directions.log</code>, <code>CockpitNav-AndroidAutoMap.log</code> and <code>CockpitNav-CarPlay.log</code>. Each one should end with <code>RESULT: CHECK-ONLY OK</code>.</p><p><code>REFUSED</code> means that part wasn't installed and changed no stock file. The line above it says why: the firmware isn't one the card knows, another mod has changed a stock file, or something else is already loaded into the same program.</p></div></li>
 </ol>
 <div class="box" style="flex: 1 1 420px; min-width: 0">
 <h3>What a REFUSED usually means</h3>
 <ul class="why">
 <li><b><code>… (size differs)</code> or <code>… content differs</code> on a file.</b> That file isn't the stock one, usually because another mod replaced or patched it. The line names the file, so you can tell which mod changed it.</li>
-<li><b><code>checksum tool …</code> or <code>STOCK FILES NOT CHECKED</code>.</b> The card's own check tool couldn't run on your unit. Nothing was changed. Please <a href="#help">report it</a> with the logs.</li>
+<li><b><code>checksum tool …</code> or <code>STOCK FILES NOT CHECKED</code>.</b> The card's own check tool couldn't run on your unit, so that part wasn't installed. Please <a href="#help">report it</a> with the logs.</li>
 <li><b>In CarPlay:</b> <code>dio_manager</code>, <code>libesoiap2.so</code> or <code>libairplay.so</code> aren't stock, or the CarPlay entry in <code>smartphone_integrator.json</code> already loads something (<code>LD_PRELOAD</code>). A wireless or full-screen CarPlay mod has probably changed these. The Android Auto and Directions parts can still go in without the CarPlay part.</li>
 <li><b>In Directions:</b> <code>lsd.sh</code> or <code>lsd.jxe</code> isn't stock, usually because another mod added its own JAR. Don't try to force it.</li>
 <li><b>In AndroidAutoMap:</b> <code>gal</code>, <code>libautoreceiver.so</code> or <code>smartphone_integrator</code> differ, or another mod already hooks Android Auto (<code>LD_PRELOAD</code> in <code>smartphone_integrator.json</code>).</li>
@@ -241,7 +267,7 @@ section[style*="padding-bottom: 9"],section[style*="padding-bottom: 88px"]{paddi
 <table class="tbl">
 <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
 <tbody>
-<tr><td><code>REFUSED</code> in a log</td><td>Nothing was changed. See <a href="#check">what a REFUSED usually means</a>. If you can't tell why, <a href="#help">report it</a> with the logs.</td></tr>
+<tr><td><code>REFUSED</code> in a log</td><td>That part wasn't installed and changed no stock file. See <a href="#check">what a REFUSED usually means</a>. If you can't tell why, <a href="#help">report it</a> with the logs.</td></tr>
 <tr><td><code>FAILED</code> in a log</td><td>Don't drive with that part until it's sorted. <a href="#help">Report it</a> with the logs and photos of the screen.</td></tr>
 <tr><td>One feature misbehaves (map, arrows or music)</td><td>Switch that part off in Mod settings, then unplug the phone and plug it in again. Note the time and collect the logs with a <a href="#help">live log card</a>.</td></tr>
 <tr><td>No Mod settings tile</td><td>Wait a minute and restart the head unit once. If it's still missing, report it with the logs.</td></tr>
@@ -290,13 +316,20 @@ section[style*="padding-bottom: 9"],section[style*="padding-bottom: 88px"]{paddi
 <li><span class="num">2</span><div><p style="margin: 4px 0 0">Run the card. Its log should end with <code>RESULT: UNINSTALLED</code>.</p></div></li>
 <li><span class="num">3</span><div><p style="margin: 4px 0 0">Rename the file back afterwards, so the next run doesn't uninstall again.</p></div></li>
 </ol>
-<p style="margin-top: 16px">To undo everything, do this in all three folders and run the card once.</p>
+<p style="margin-top: 16px">To undo all of Cockpit Nav, do this in all three folders and run the card once.</p>
+<p>Your Mod settings choices stay on the unit and count again if you reinstall. To clear them, use Reset to defaults on the Mod settings page before you uninstall.</p>
 </div>
 <div class="box" style="flex: 1 1 440px; min-width: 0">
 <h3>Rescue card</h3>
-<p>For a unit that won't start properly. Copy <code>Mods/CockpitNav-Directions/failsafe.sh</code> to the top level of an otherwise empty FAT32 card, and start the unit with the card inserted. It restarts once and removes all three parts.</p>
+<p>For a unit that won't start properly. Copy <code>Mods/CockpitNav-Directions/failsafe.sh</code> to the top level of an otherwise empty FAT32 card, and start the unit with the card inserted. It restarts once and removes all three parts and your Mod settings choices.</p>
 <p>Then take the card out or delete the file, or it acts again at every start.</p>
 <p>It hasn't been needed on a car yet. If you ever use it, please mention it in a report.</p>
+</div>
+<div class="box" id="modkit-stays" style="flex: 1 1 100%; min-width: 0; box-sizing: border-box; border-color: var(--ac)">
+<h3>The ModKit stays</h3>
+<p>The uninstall and the rescue card remove Cockpit Nav, not the ModKit. Its start script, the original program it kept as <code style="overflow-wrap: anywhere">servicemgrmibhigh0</code>, <code>modkit_persist.sh</code> and its logs stay on the unit, even if you only ever ran a check. The ModKit still runs at every start, but after an uninstall none of our scripts are left for it to run.</p>
+<p>Neither the ModKit nor our card has an uninstall for these parts, and we haven't tested removing them. Any ModKit version 2 card you run puts the start script back.</p>
+<p class="note" style="margin-top: 16px"><b style="font-weight: 500; color: var(--tx)">Don't delete or rename these files by hand.</b> If <code style="overflow-wrap: anywhere">servicemgrmibhigh</code> or <code style="overflow-wrap: anywhere">servicemgrmibhigh0</code> is missing or damaged, the unit may not start properly, and the rescue card may not work either.</p>
 </div>
 </div>
 </div>
